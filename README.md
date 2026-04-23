@@ -59,9 +59,23 @@ Add OpenTelemetry dependencies:
 </dependency>
 ```
 
+## ⚙️ 4 Add OpenTelemetry prop:
+```
+src/main/resources/application.properties
+```
+
+```xml
+management.otlp.metrics.export.url=http://grafana-lgtm:4318/v1/metrics
+management.opentelemetry.tracing.export.otlp.endpoint=http://grafana-lgtm:4318/v1/traces
+management.opentelemetry.logging.export.otlp.endpoint=http://grafana-lgtm:4318/v1/logs
+management.tracing.sampling.probability=1.0
+otel.traces.sampler=always_on
+```
+
+
 ---
 
-## 🧠 4. Using Tracing Utility
+## 🧠 5. Using Tracing Utility
 
 * add tracing file `tracing/TracingUtil.java ` 
 * u can use class like this :
@@ -90,7 +104,7 @@ You can use it in:
 
 ---
 
-## 📊 5. Logging Setup
+## 📊 6. Logging Setup
 
 To enable log shipping to Grafana:
 
@@ -107,7 +121,7 @@ This ensures logs are properly exported and structured for observability.
 
 ---
 
-## ✅ 6. Run the Stack
+## ✅ 7. Run the Stack
 
 After setup, build and run everything:
 
